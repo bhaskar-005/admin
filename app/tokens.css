@@ -1,0 +1,195 @@
+/*
+ * Yarify admin design tokens. See docs/06-CHECKLIST-Admin-UI.md §2.
+ *
+ * Two layers:
+ *   PRIMITIVES  (--plum-900, --rose-500, …) copied verbatim from web/app/tokens.css.
+ *               Raw values. Never used directly in a component.
+ *   SEMANTIC    (--background, --primary, --sidebar, …) what shadcn components consume.
+ *               Remapped per theme; components never change.
+ *
+ * This is the ONLY file in the app allowed to contain raw colour values.
+ * Theme switch: next-themes writes `class="dark"` + `data-theme="dark"` on <html>
+ * before paint, so there is no flash.
+ */
+
+:root {
+  /* ---- Primitive: Plum (brand anchor) ---- */
+  --plum-950: #1a000f;
+  --plum-900: #2d001a;
+  --plum-800: #3d0325;
+  --plum-700: #521539;
+  --plum-600: #6b2851;
+
+  /* ---- Primitive: Rose (the product's colour) ---- */
+  --rose-700: #a82d5c;
+  --rose-600: #c23a6c;
+  --rose-500: #d6487c;
+  --rose-400: #e578a0;
+  --rose-300: #f0a5c2;
+  --rose-200: #f7d3e0;
+  --rose-100: #fbe4ec;
+  --rose-050: #fdedf2;
+
+  /* ---- Primitive: warm neutrals (never grey) ---- */
+  --neutral-000: #ffffff;
+  --neutral-050: #fffdfd;
+  --neutral-100: #fdf4f7;
+  --neutral-200: #fbeef3;
+  --neutral-300: #f3dde5;
+  --neutral-400: #d8b9c8;
+  --neutral-500: #a68c98;
+  --neutral-600: #8a6d7b;
+  --neutral-700: #5f4451;
+  --neutral-800: #3a2130;
+  --neutral-900: #2b1420;
+
+  /* ---- Primitive: signals ---- */
+  --success-500: #4ade80;
+  --success-100: #e0f4e8;
+  --success-700: #2f6b52;
+  --warn-500: #f5a623;
+  --warn-100: #fff0d9;
+  --warn-700: #a15d1e;
+  --danger-500: #e04b5e;
+  --danger-100: #fde3e6;
+  --danger-700: #c9304a;
+  --info-500: #4c9aff;
+  --info-100: #dfeafd;
+  --info-700: #2f6b9e;
+
+  /* ======================= SEMANTIC, LIGHT ======================= */
+
+  /* Surfaces: warm-tinted, not greyscale. */
+  --background: var(--neutral-050);
+  --foreground: var(--neutral-900);
+
+  --card: var(--neutral-000);
+  --card-foreground: var(--neutral-900);
+  --popover: var(--neutral-000);
+  --popover-foreground: var(--neutral-900);
+
+  /* Rose is primary. */
+  --primary: var(--rose-500);
+  --primary-foreground: var(--neutral-000);
+
+  --secondary: var(--neutral-200);
+  --secondary-foreground: var(--plum-800);
+
+  --muted: var(--neutral-100);
+  --muted-foreground: var(--neutral-600);
+
+  --accent: var(--rose-050);
+  --accent-foreground: var(--plum-800);
+
+  --destructive: var(--danger-500);
+  --destructive-foreground: var(--neutral-000);
+
+  --border: var(--neutral-300);
+  --input: var(--neutral-300);
+  --ring: var(--rose-400);
+
+  --radius: 0.625rem;
+
+  /* Sidebar is deep plum so nav reads as chrome, not content. */
+  --sidebar: var(--plum-900);
+  --sidebar-foreground: var(--neutral-100);
+  --sidebar-primary: var(--rose-500);
+  --sidebar-primary-foreground: var(--neutral-000);
+  --sidebar-accent: var(--plum-700);
+  --sidebar-accent-foreground: var(--neutral-000);
+  --sidebar-border: var(--plum-700);
+  --sidebar-ring: var(--rose-400);
+
+  /* Chart series, rose-led, fixed order. */
+  --chart-1: var(--rose-500);
+  --chart-2: var(--plum-600);
+  --chart-3: var(--rose-300);
+  --chart-4: var(--success-500);
+  --chart-5: var(--warn-500);
+
+  /* Semantic signals consumed by StatusBadge and stat deltas. */
+  --success: var(--success-500);
+  --success-bg: var(--success-100);
+  --success-fg: var(--success-700);
+  --warn: var(--warn-500);
+  --warn-bg: var(--warn-100);
+  --warn-fg: var(--warn-700);
+  --danger: var(--danger-500);
+  --danger-bg: var(--danger-100);
+  --danger-fg: var(--danger-700);
+  --info: var(--info-500);
+  --info-bg: var(--info-100);
+  --info-fg: var(--info-700);
+
+  /* Page background wash, so the app is not a flat slab. */
+  --bg-gradient: linear-gradient(
+    178deg,
+    var(--neutral-050) 0%,
+    var(--neutral-100) 48%,
+    var(--neutral-200) 100%
+  );
+}
+
+/* ======================= SEMANTIC, DARK ======================= */
+/* Values from web/DESIGN.md §4.1. Backgrounds are plum-black, not neutral black. */
+
+.dark {
+  --background: #150009;
+  --foreground: #f5e6ed;
+
+  --card: #22091a;
+  --card-foreground: #f5e6ed;
+  --popover: #22091a;
+  --popover-foreground: #f5e6ed;
+
+  /* Rose lightens a step on dark so it stays legible against plum-black. */
+  --primary: var(--rose-400);
+  --primary-foreground: var(--plum-950);
+
+  --secondary: #2d0f22;
+  --secondary-foreground: #f5e6ed;
+
+  --muted: #1c0612;
+  --muted-foreground: #b39aa5;
+
+  --accent: rgb(214 72 124 / 0.14);
+  --accent-foreground: #f5e6ed;
+
+  --destructive: var(--danger-500);
+  --destructive-foreground: #ffffff;
+
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: var(--rose-400);
+
+  /* Sidebar goes darker than the content, not lighter. */
+  --sidebar: var(--plum-950);
+  --sidebar-foreground: #f5e6ed;
+  --sidebar-primary: var(--rose-400);
+  --sidebar-primary-foreground: var(--plum-950);
+  --sidebar-accent: #2d0f22;
+  --sidebar-accent-foreground: #f5e6ed;
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-ring: var(--rose-400);
+
+  --chart-1: var(--rose-400);
+  --chart-2: var(--rose-200);
+  --chart-3: var(--plum-600);
+  --chart-4: var(--success-500);
+  --chart-5: var(--warn-500);
+
+  --success: var(--success-500);
+  --success-bg: rgb(74 222 128 / 0.16);
+  --success-fg: #86efac;
+  --warn: var(--warn-500);
+  --warn-bg: rgb(245 166 35 / 0.16);
+  --warn-fg: #fcd34d;
+  --danger: var(--danger-500);
+  --danger-bg: rgb(224 75 94 / 0.18);
+  --danger-fg: #fca5a5;
+  --info: var(--info-500);
+  --info-bg: rgb(76 154 255 / 0.16);
+  --info-fg: #93c5fd;
+
+  --bg-gradient: linear-gradient(178deg, #150009 0%, #1c0612 48%, #22091a 100%);
+}
